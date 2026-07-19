@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="EasypayAPI.Tests/EasypayAPI.Tests.csproj" Id="0f92d034-cade-4839-aaa5-d859e81abc90" />
+  <Project Path="EasypayAPI/EasypayAPI.csproj" />
+</Solution>
