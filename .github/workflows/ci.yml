@@ -1,0 +1,38 @@
+name: Easypay CI Pipeline
+
+# Trigger: code check-in (push) & pull requests
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Get the code
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2. Setup .NET 8
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      # 3. Restore dependencies
+      - name: Restore dependencies
+        run: dotnet restore EasypayAPI/EasypayAPI.csproj
+
+      - name: Restore test project
+        run: dotnet restore EasypayAPI.Tests/EasypayAPI.Tests.csproj
+
+      # 4. Build
+      - name: Build
+        run: dotnet build EasypayAPI/EasypayAPI.csproj --configuration Release --no-restore
+
+      # 5. Run unit tests (with mocked dependencies)
+      - name: Run unit tests
+        run: dotnet test EasypayAPI.Tests/EasypayAPI.Tests.csproj --configuration Release --verbosity normal
