@@ -52,7 +52,7 @@ namespace EasypayAPI.Tests
             var config = GetConfig();
             var jwtHelper = new JwtHelper(config);
             var controller = new AuthController(
-                context, jwtHelper);
+                context, jwtHelper, config);
 
             var dto = new RegisterDto
             {
@@ -81,7 +81,7 @@ namespace EasypayAPI.Tests
             var config = GetConfig();
             var jwtHelper = new JwtHelper(config);
             var controller = new AuthController(
-                context, jwtHelper);
+                context, jwtHelper, config);
 
             // Add existing user
             context.Users.Add(new User
@@ -121,7 +121,7 @@ namespace EasypayAPI.Tests
             var config = GetConfig();
             var jwtHelper = new JwtHelper(config);
             var controller = new AuthController(
-                context, jwtHelper);
+                context, jwtHelper, config);
 
             // Register first
             var registerDto = new RegisterDto
@@ -158,7 +158,7 @@ namespace EasypayAPI.Tests
             var config = GetConfig();
             var jwtHelper = new JwtHelper(config);
             var controller = new AuthController(
-                context, jwtHelper);
+                context, jwtHelper, config);
 
             // Register first
             var registerDto = new RegisterDto
@@ -194,7 +194,7 @@ namespace EasypayAPI.Tests
             var config = GetConfig();
             var jwtHelper = new JwtHelper(config);
             var controller = new AuthController(
-                context, jwtHelper);
+                context, jwtHelper, config);
 
             var loginDto = new LoginDto
             {
